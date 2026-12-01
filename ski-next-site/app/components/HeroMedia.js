@@ -8,8 +8,8 @@ import './hero-media.css';
 const PHOTO_DELAY_MS = 4000;
 const FINAL_PHOTO = 3;
 const videos = [
-  { name: 'Kitchen inventory', file: 'ski-hero-inventory-720-remake' },
-  { name: 'A closet that grows with them', file: 'ski-hero-closet-720-remake' },
+  { name: 'Kitchen inventory', file: 'ski-hero-inventory-720-corrected' },
+  { name: 'A closet that grows with them', file: 'ski-hero-closet-720-corrected' },
 ];
 
 function KitchenPhoto({ active, priority = false }) {
