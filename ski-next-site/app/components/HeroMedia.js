@@ -128,7 +128,6 @@ export default function HeroMedia() {
         })}
         <KitchenPhoto active={slide === FINAL_PHOTO} />
       </div>
-      {currentVideo && <span className="heroMediaDisclosure">AI-generated dramatization</span>}
       <div className="heroMediaControls">
         {currentVideo && (
           <button type="button" aria-label={muted ? 'Unmute video' : 'Mute video'} onClick={toggleSound}>
