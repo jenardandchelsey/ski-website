@@ -8,7 +8,7 @@ import './hero-media.css';
 const PHOTO_DELAY_MS = 4000;
 const FINAL_PHOTO = 3;
 const videos = [
-  { name: 'Kitchen inventory', file: 'ski-hero-inventory-720-corrected' },
+  { name: 'Kitchen inventory', file: 'ski-hero-inventory-720-clean' },
   { name: 'A closet that grows with them', file: 'ski-hero-closet-720-corrected' },
 ];
 
