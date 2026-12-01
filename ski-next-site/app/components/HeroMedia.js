@@ -8,8 +8,8 @@ import './hero-media.css';
 const PHOTO_DELAY_MS = 4000;
 const FINAL_PHOTO = 3;
 const videos = [
-  { name: 'Kitchen inventory', file: 'ski-hero-inventory' },
-  { name: 'A closet that grows with them', file: 'ski-hero-closet', focusRight: true },
+  { name: 'Kitchen inventory', file: 'ski-hero-inventory-720-remake' },
+  { name: 'A closet that grows with them', file: 'ski-hero-closet-720-remake' },
 ];
 
 function KitchenPhoto({ active, priority = false }) {
@@ -120,7 +120,7 @@ export default function HeroMedia() {
                   onEnded={() => advance(position)}
                   onError={() => advance(position)}
                 >
-                  <track kind="captions" src={`/videos/${file}.vtt`} srcLang="en" label="English" default />
+                  <track kind="captions" src={`/videos/${file}.vtt`} srcLang="en" label="English" />
                 </video>
               )}
             </div>
