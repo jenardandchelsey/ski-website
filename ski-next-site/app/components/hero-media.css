@@ -96,3 +96,23 @@
 @media (prefers-reduced-motion: reduce) {
   .heroMediaTrack { transition: none; }
 }
+
+
+.heroImageWrap.heroMedia[data-campaign-active="true"]::before { content: none; }
+.kingsMenSlide { display: flex; flex-direction: column; background: #f7f5f0; color: #19363c; overflow: hidden; }
+.kingsMenCopy { padding: 22px 30px 6px; flex: 0 0 auto; }
+.kingsMenLogo { display: block; width: 130px; height: auto; object-fit: contain; margin-bottom: 12px; }
+.kingsMenHeadline { font-size: clamp(21px, 2.15vw, 34px); line-height: 1.12; font-weight: 750; margin: 0 0 10px; letter-spacing: -.025em; }
+.kingsMenHeadline strong { color: #99713a; white-space: nowrap; }
+.kingsMenService { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin: 0 0 9px; }
+.kingsMenCta { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; border-bottom: 1px solid #99713a; padding-bottom: 3px; }
+.kingsMenCta:focus-visible { outline: 3px solid #99713a; outline-offset: 4px; }
+.kingsMenArt { position: relative; flex: 1 1 auto; min-height: 150px; }
+.kingsMenArt img { object-fit: contain; object-position: center bottom; }
+.kingsMenNote { position: absolute; bottom: 8px; left: 12px; font-size: 9px; color: #19363c; padding: 3px 5px; background: rgba(247,245,240,.9); }
+@media (max-width: 560px) {
+  .heroImageWrap.heroMedia { min-height: 460px; }
+  .kingsMenCopy { padding: 20px 22px 6px; }
+  .kingsMenHeadline { font-size: clamp(22px, 5.8vw, 30px); }
+  .kingsMenLogo { width: 110px; margin-bottom: 10px; }
+}
