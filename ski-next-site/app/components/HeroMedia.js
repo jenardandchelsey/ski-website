@@ -33,11 +33,14 @@ function KitchenPhoto({ active, priority = false }) {
 function KingsMenSlide({ active }) {
   return (
     <div className="heroMediaSlide kingsMenSlide" aria-hidden={!active}>
-      <div className="kingsMenCopy">
-        <p className="kingsMenHeadline">When all the king’s horses<br />and all the king’s men<br />can’t get it together… <strong>call SKI.</strong></p>
-        <p className="kingsMenService">IKEA kitchens + PAX wardrobes</p>
-      </div>
-      <div className="kingsMenArt"><Image src="/images/campaigns/kings-men-kitchen.webp" alt="Illustrated crowned egg sitting on flat-pack boxes in a contemporary kitchen, with instructions and wooden horses" fill sizes="(max-width: 560px) 100vw, 52vw" /></div>
+      <p className="kingsMenAccessibleCopy">When all the king’s horses and all the king’s men can’t get it together… call SKI. IKEA kitchens + PAX wardrobes.</p>
+      <Image
+        src="/images/campaigns/kings-men-landscape-miniatures.webp"
+        alt="Humpty Dumpty on flat-pack boxes in a wide white kitchen, surrounded by miniature king’s men and horses puzzling over cabinet parts"
+        fill
+        sizes="(max-width: 560px) 100vw, 52vw"
+        className="kingsMenLandscape"
+      />
     </div>
   );
 }
