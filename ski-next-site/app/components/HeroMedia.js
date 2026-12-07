@@ -34,7 +34,6 @@ function KingsMenSlide({ active }) {
   return (
     <div className="heroMediaSlide kingsMenSlide" aria-hidden={!active}>
       <div className="kingsMenCopy">
-        <Image src="/images/campaigns/ski-logo-transparent.png" alt="Swedish Kitchen Installers" width={130} height={43} className="kingsMenLogo" />
         <p className="kingsMenHeadline">When all the king’s horses<br />and all the king’s men<br />can’t get it together… <strong>call SKI.</strong></p>
         <p className="kingsMenService">IKEA kitchens + PAX wardrobes</p>
       </div>
