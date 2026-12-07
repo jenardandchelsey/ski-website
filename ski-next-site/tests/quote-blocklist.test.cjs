@@ -46,6 +46,12 @@ function submission(overrides = {}) {
 }
 
 const blockedContacts = [
+  { email: 'kenneth.cruz@team.cobbleridge.co' },
+  { email: ' KENNETH.CRUZ@TEAM.COBBLERIDGE.CO ' },
+  { email: 'kenneth.cruz+followup@team.cobbleridge.co' },
+  { email: 'sales@cobbleridge.co' },
+  { phone: '(607) 463-9525' },
+  { phone: '+1 607 463 9525 ext. 9' },
   { email: 'connor@automaxrevenue.com' },
   { email: ' CONNOR@AUTOMAXREVENUE.COM ' },
   { email: 'another-salesperson@automaxrevenue.com' },
@@ -77,6 +83,9 @@ for (const contact of [
   { email: 'customer@automaxrevenue.com.example.org' },
   { email: 'automaxrevenue.com@example.org' },
   { phone: '4786062783' },
+  { email: 'customer@notcobbleridge.co' },
+  { email: 'customer@cobbleridge.co.example.org' },
+  { phone: '6074639526' },
 ]) {
   test(`preserves legitimate submission ${JSON.stringify(contact)}`, async () => {
     const { POST, calls } = await loadHandler();
