@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import './hero-media.css';
 
 const PHOTO_DELAY_MS = 4000;
-const CAMPAIGN_SLIDE = 1;
+const CAMPAIGN_SLIDE = 3;
 const CAMPAIGN_DELAY_MS = 10000;
 const FINAL_PHOTO = 4;
 const videos = [
@@ -50,7 +50,7 @@ export default function HeroMedia() {
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
   const videoRef = useRef(null);
-  const currentVideo = videos[slide - 2];
+  const currentVideo = videos[slide - 1];
 
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -121,9 +121,8 @@ export default function HeroMedia() {
     <div className="heroImageWrap heroMedia" data-video-active={Boolean(currentVideo)} data-campaign-active={slide === CAMPAIGN_SLIDE} role="group" aria-label="SKI project slideshow">
       <div className="heroMediaTrack" style={{ transform: `translateX(-${slide * 100}%)` }}>
         <KitchenPhoto active={slide === 0} priority />
-        <KingsMenSlide active={slide === CAMPAIGN_SLIDE} />
         {videos.map(({ name, file, focusRight }, index) => {
-          const position = index + 2;
+          const position = index + 1;
           return (
             <div className="heroMediaSlide heroMediaVideoSlide" key={file} aria-hidden={slide !== position}>
               {slide === position && (
@@ -144,6 +143,7 @@ export default function HeroMedia() {
             </div>
           );
         })}
+        <KingsMenSlide active={slide === CAMPAIGN_SLIDE} />
         <KitchenPhoto active={slide === FINAL_PHOTO} />
       </div>
       <div className="heroMediaControls">
