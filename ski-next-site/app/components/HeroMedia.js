@@ -1,7 +1,6 @@
 'use client';
 
 import Image from 'next/image';
-import Link from 'next/link';
 import { ChevronRight, Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import './hero-media.css';
@@ -38,10 +37,8 @@ function KingsMenSlide({ active }) {
         <Image src="/images/campaigns/ski-logo-transparent.png" alt="Swedish Kitchen Installers" width={130} height={43} className="kingsMenLogo" />
         <p className="kingsMenHeadline">When all the king’s horses<br />and all the king’s men<br />can’t get it together… <strong>call SKI.</strong></p>
         <p className="kingsMenService">IKEA kitchens + PAX wardrobes</p>
-        <Link href="/quote" className="kingsMenCta" tabIndex={active ? 0 : -1}>Send your plan for a free quote <ChevronRight size={16} aria-hidden="true" /></Link>
       </div>
       <div className="kingsMenArt"><Image src="/images/campaigns/kings-men-kitchen.webp" alt="Illustrated crowned egg sitting on flat-pack boxes in a contemporary kitchen, with instructions and wooden horses" fill sizes="(max-width: 560px) 100vw, 52vw" /></div>
-      <span className="kingsMenNote">Campaign illustration · Independent of IKEA</span>
     </div>
   );
 }
