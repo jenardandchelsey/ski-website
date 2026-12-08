@@ -6,8 +6,9 @@ const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '..');
 
-async function loadHandler() {
+async function loadHandler({ mailFailure = false } = {}) {
   const calls = { mail: 0, pdf: 0, zip: 0, key: 0 };
+  const seen = new Set();
   const context = vm.createContext({
     Response, Buffer, URL, console,
     process: { env: { SMTP_USER: 'test@example.com', SMTP_APP_PASSWORD: 'test-only' } },
@@ -15,9 +16,21 @@ async function loadHandler() {
   const moduleFromFile = (file) => new vm.SourceTextModule(fs.readFileSync(path.join(root, file), 'utf8'), { context });
   const modules = {
     '../../lib/quote-blocklist': moduleFromFile('app/lib/quote-blocklist.js'),
+    '../../lib/quote-marketing': moduleFromFile('app/lib/quote-marketing.js'),
+    '../../lib/quote-duplicates': new vm.SyntheticModule(['reserveQuote', 'finishQuote'], function () {
+      this.setExport('reserveQuote', async (fields, files) => {
+        const key = JSON.stringify([fields, files]);
+        if (seen.has(key)) return { duplicate: true };
+        seen.add(key);
+        return { key };
+      });
+      this.setExport('finishQuote', async (reservation, delivered) => {
+        if (!delivered && reservation) seen.delete(reservation.key);
+      });
+    }, { context }),
     '../../lib/project-address': moduleFromFile('app/lib/project-address.js'),
     '../../lib/smtp': new vm.SyntheticModule(['sendSmtpMail'], function () {
-      this.setExport('sendSmtpMail', async () => { calls.mail++; });
+      this.setExport('sendSmtpMail', async () => { calls.mail++; if (mailFailure) throw Error('SMTP unavailable'); });
     }, { context }),
     '../../lib/quote-package': new vm.SyntheticModule(['buildQuoteKey', 'buildQuotePdf', 'buildZip'], function () {
       this.setExport('buildQuoteKey', () => { calls.key++; return 'Test-Quote'; });
@@ -46,6 +59,11 @@ function submission(overrides = {}) {
 }
 
 const blockedContacts = [
+  { details: 'We can help you get more customers with SEO and lead generation. Book a free demo.' },
+  { details: 'I offer website redesign and digital marketing services. Are you interested in a call?' },
+  { details: 'Our agency can generate qualified leads for your kitchen installation company.' },
+  { details: "My partners and I are interested in backing kitchen remodelers. Who is the right person to talk to?" },
+  { details: 'Try it free for 7 days. Discover new customers and track competitors. Plans start at $20/month.' },
   { email: 'admin21008300@zenvobirdteam.com' },
   { email: 'sales+followup@MAIL.ZENVOBIRDTEAM.COM' },
   { phone: '+1 (917) 768-7952' },
@@ -86,6 +104,15 @@ for (const contact of blockedContacts) {
 
 for (const contact of [
   {},
+  { details: 'I work in digital marketing. Please quote installation of my IKEA kitchen.' },
+  { details: 'I work in SEO. We can provide plans and photos for our kitchen installation.' },
+  { details: 'We can provide plans for our digital marketing agency kitchenette.' },
+  { details: 'Would you be interested in quoting our SEO agency office kitchen?' },
+  { details: 'We can provide the kitchen plans. Are you interested in quoting our project?' },
+  { details: 'Our SEO agency office needs a new kitchenette. Can you install cabinets?' },
+  { details: 'I want to buy cabinets and need financing. We are investing in our kitchen.' },
+  { details: 'I do not want SEO or lead generation. I need a kitchen installer.' },
+  { details: 'Our contractor asked us to contact you. We can send plans and photos.' },
   { email: 'customer@notautomaxrevenue.com' },
   { email: 'customer@automaxrevenue.com.example.org' },
   { email: 'automaxrevenue.com@example.org' },
@@ -116,6 +143,25 @@ test('preserves existing required-field validation for other visitors', async ()
   assert.equal(response.status, 400);
   assert.equal(calls.mail, 0);
   assert.equal(calls.pdf, 0);
+});
+
+test('repeated requests send one notification and one confirmation; changed plans are accepted', async () => {
+  const { POST, calls } = await loadHandler();
+  const responses = await Promise.all([1, 2, 3].map(() => POST({ formData: async () => submission() })));
+  const payloads = await Promise.all(responses.map((response) => response.json()));
+  assert.equal(payloads.filter((payload) => payload.reference).length, 1);
+  assert.equal(calls.mail, 2);
+  const updated = await POST({ formData: async () => submission({ details: 'Updated plan: add a pantry cabinet.' }) });
+  assert.equal((await updated.json()).reference, 'Test-Quote');
+  assert.equal(calls.mail, 4);
+});
+
+test('failed delivery releases its reservation so a customer can retry', async () => {
+  const { POST, calls } = await loadHandler({ mailFailure: true });
+  for (let attempt = 0; attempt < 2; attempt++) {
+    assert.equal((await POST({ formData: async () => submission() })).status, 500);
+  }
+  assert.equal(calls.mail, 2);
 });
 
 test('only counts submissions with a server-issued quote reference as leads and conversions', async () => {

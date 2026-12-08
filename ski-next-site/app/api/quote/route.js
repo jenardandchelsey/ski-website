@@ -2,6 +2,8 @@ import { sendSmtpMail } from '../../lib/smtp';
 import { buildQuoteKey, buildQuotePdf, buildZip } from '../../lib/quote-package';
 import { readProjectAddress } from '../../lib/project-address';
 import { isBlockedQuoteContact, hasBlockedQuoteLink } from '../../lib/quote-blocklist';
+import { isMarketingQuote } from '../../lib/quote-marketing';
+import { reserveQuote, finishQuote } from '../../lib/quote-duplicates';
 
 export const runtime = 'nodejs';
 
@@ -20,12 +22,14 @@ function escapeHtml(value) {
 }
 
 export async function POST(request) {
+  let reservation;
+  let delivered = false;
   try {
     const formData = await request.formData();
     if (clean(formData.get('companyWebsite'))) return Response.json({ ok: true });
 
     if (isBlockedQuoteContact({ email: formData.get('email'), phone: formData.get('phone') }) ||
-        hasBlockedQuoteLink(formData.get('details'))) {
+        hasBlockedQuoteLink(formData.get('details')) || isMarketingQuote(formData.get('details'))) {
       return Response.json({ ok: true });
     }
 
@@ -91,6 +95,8 @@ export async function POST(request) {
       filename: clean(file.name, 180), content: Buffer.from(await file.arrayBuffer()), contentType: file.type,
       contentId: `ski-upload-${index + 1}@ski-kitchens.com`, disposition: file.type.startsWith('image/') ? 'inline' : 'attachment',
     })));
+    reservation = await reserveQuote(submission, preparedFiles);
+    if (reservation.duplicate) return Response.json({ ok: true });
     const quoteKey = buildQuoteKey(submission);
     const quotePdf = Buffer.from(buildQuotePdf(submission, preparedFiles.map((file) => file.filename)));
     const filesZip = preparedFiles.length ? Buffer.from(buildZip(preparedFiles.map((file) => ({ name: file.filename, content: file.content })))) : null;
@@ -124,6 +130,8 @@ export async function POST(request) {
       html: htmlBody,
       attachments,
     });
+    delivered = true;
+    await finishQuote(reservation, true);
 
     const customerFirstName = escapeHtml(submission.name.split(/\s+/)[0] || submission.name);
     const confirmationSubject = 'We received your SKI quote request';
@@ -160,6 +168,7 @@ quotes@ski-kitchens.com`;
 
     return Response.json({ ok: true, reference: quoteKey });
   } catch (error) {
+    if (!delivered) await finishQuote(reservation, false);
     console.error('Quote submission failed:', error);
     return Response.json({ error: 'Your request could not be sent. Please try again.' }, { status: 500 });
   }
