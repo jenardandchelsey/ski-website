@@ -9,7 +9,7 @@ const root = path.resolve(__dirname, '..');
 async function loadHandler() {
   const calls = { mail: 0, pdf: 0, zip: 0, key: 0 };
   const context = vm.createContext({
-    Response, Buffer, console,
+    Response, Buffer, URL, console,
     process: { env: { SMTP_USER: 'test@example.com', SMTP_APP_PASSWORD: 'test-only' } },
   });
   const moduleFromFile = (file) => new vm.SourceTextModule(fs.readFileSync(path.join(root, file), 'utf8'), { context });
@@ -46,6 +46,13 @@ function submission(overrides = {}) {
 }
 
 const blockedContacts = [
+  { email: 'admin21008300@zenvobirdteam.com' },
+  { email: 'sales+followup@MAIL.ZENVOBIRDTEAM.COM' },
+  { phone: '+1 (917) 768-7952' },
+  { details: 'Try it free for 7 days. Start here: https://start.zenvobird.com' },
+  { details: 'See HTTPS://START.ZENVOBIRD.COM/pricing?source=quote' },
+  { details: 'Visit www.zenvobird.com or https://automaxrevenue.com.' },
+  { details: 'Visit https://zenvobird.com./' },
   { email: 'kenneth.cruz@team.cobbleridge.co' },
   { email: ' KENNETH.CRUZ@TEAM.COBBLERIDGE.CO ' },
   { email: 'kenneth.cruz+followup@team.cobbleridge.co' },
@@ -86,6 +93,12 @@ for (const contact of [
   { email: 'customer@notcobbleridge.co' },
   { email: 'customer@cobbleridge.co.example.org' },
   { phone: '6074639526' },
+  { details: 'Please quote cabinets from https://www.ikea.com/us/en/.' },
+  { details: 'Please see https://notzenvobird.com/plans' },
+  { details: 'Please see https://zenvobird.com.example.org/plans' },
+  { details: 'Please see https://example.org/zenvobird.com/plans' },
+  { details: 'Please see https://zenvobird.com@example.org/plans' },
+  { details: 'Please see https://example.org/?campaign=zenvobird.com' },
 ]) {
   test(`preserves legitimate submission ${JSON.stringify(contact)}`, async () => {
     const { POST, calls } = await loadHandler();

@@ -1,7 +1,7 @@
 import { sendSmtpMail } from '../../lib/smtp';
 import { buildQuoteKey, buildQuotePdf, buildZip } from '../../lib/quote-package';
 import { readProjectAddress } from '../../lib/project-address';
-import { isBlockedQuoteContact } from '../../lib/quote-blocklist';
+import { isBlockedQuoteContact, hasBlockedQuoteLink } from '../../lib/quote-blocklist';
 
 export const runtime = 'nodejs';
 
@@ -24,7 +24,8 @@ export async function POST(request) {
     const formData = await request.formData();
     if (clean(formData.get('companyWebsite'))) return Response.json({ ok: true });
 
-    if (isBlockedQuoteContact({ email: formData.get('email'), phone: formData.get('phone') })) {
+    if (isBlockedQuoteContact({ email: formData.get('email'), phone: formData.get('phone') }) ||
+        hasBlockedQuoteLink(formData.get('details'))) {
       return Response.json({ ok: true });
     }
 
