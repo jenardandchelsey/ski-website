@@ -3,6 +3,7 @@ import Script from 'next/script';
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { ADS_ID, MEASUREMENT_ID, analyticsUrl, trackEvent } from '../lib/analytics';
+import { readHomeVariant } from '../lib/homepage-experiment';
 
 export default function Analytics() {
   const pathname = usePathname();
@@ -30,6 +31,8 @@ export default function Analytics() {
         ...(new URLSearchParams(window.location.search).get('ski_tracking_test') === '1' ? { debug_mode: true, test_event: true } : {}),
       });
       trackEvent('page_view', { page_title: document.title, page_referrer: previousPage.current || analyticsUrl(document.referrer) });
+      const variant = readHomeVariant(document.cookie);
+      if (pathname === '/' && variant) trackEvent(`homepage_view_${variant}`);
       previousPage.current = location;
     }
   }, [pathname]);
@@ -40,6 +43,7 @@ export default function Analytics() {
       const href = anchor.getAttribute('href') || '';
       const type = href.startsWith('tel:') ? 'phone' : href.startsWith('mailto:') ? 'email' : href.startsWith('sms:') ? 'sms' : '';
       if (type) trackEvent(`${type}_click`, { contact_method: type });
+      if (href === '/quote' || href === '#quote-request') trackEvent('quote_start', { form_id: 'quote_request' });
     }
     document.addEventListener('click', contactClick);
     return () => document.removeEventListener('click', contactClick);

@@ -1,0 +1,83 @@
+html:has(.skiImmersiveHome){scroll-behavior:auto}
+body:has(.skiImmersiveHome)>.siteHeader{display:none}
+.skiImmersiveHome{font-family:Arial,Helvetica,sans-serif;background:#fff;color:#153650}
+.skiImmersiveHome *{box-sizing:border-box}
+.skiImmersiveHome .motionHeader{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:12px 4vw;min-height:98px;background:#fff}
+.skiImmersiveHome .motionHeader img{width:216px;height:80px;object-fit:contain;display:block}
+.skiImmersiveHome .motionHeader nav{display:flex;gap:28px;align-items:center;font-size:15px;font-weight:600}
+.skiImmersiveHome .motionButton{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:5px;padding:16px 23px;font-size:15px;font-weight:700;text-align:center;line-height:1.4;width:fit-content}
+.skiImmersiveHome .motionGold{background:#fbb316;color:#002b5c}
+.skiImmersiveHome :is(a,button):focus-visible{outline:3px solid #cc8d00;outline-offset:4px}
+@media(max-width:1020px){.skiImmersiveHome .motionHeader nav{gap:16px}.skiImmersiveHome .motionHeader img{width:175px;height:66px}.skiImmersiveHome .motionHeader .motionButton{padding:13px 16px}}
+@media(max-width:760px){.skiImmersiveHome .motionHeader{gap:12px;padding:12px 5vw;flex-wrap:wrap}.skiImmersiveHome .motionHeader nav{order:3;width:100%;justify-content:space-between;font-size:14px;gap:12px}.skiImmersiveHome .motionHeader img{width:155px;height:60px}.skiImmersiveHome .motionHeader .motionButton{font-size:14px;padding:12px}}
+.skiImmersiveHome{--home-blue:#003568;--home-muted:#526c82;--home-gold:#fbb316;--home-ink:#153650}
+.skiImmersiveHome .homeKicker{font-size:13px;line-height:1.6;letter-spacing:.15em;text-transform:uppercase;font-weight:700;color:#8c5d0a;margin:0 0 20px}
+.skiImmersiveHome .homeImmersiveHero{position:relative;isolation:isolate;overflow:hidden;min-height:650px;min-height:clamp(650px,calc(100svh - 145px),900px);display:flex;align-items:center;background:#1a292c;color:#fff;--home-depth:0px}
+.skiImmersiveHome .homeHeroImage{position:absolute;inset:-55px 0;z-index:-3;transform:translateY(var(--home-depth))}
+.skiImmersiveHome .homeHeroImage img{object-fit:cover;object-position:60% center}
+.skiImmersiveHome .homeHeroOverlay{position:absolute;inset:-65px 0;z-index:-1;background:linear-gradient(90deg,rgba(0,19,36,.86),rgba(0,19,36,.5) 42%,rgba(0,19,36,.08) 80%),linear-gradient(0deg,rgba(0,19,36,.66),transparent 40%);pointer-events:none}
+.skiImmersiveHome .homeHeroWords{padding:70px 6vw 120px;max-width:850px}
+.skiImmersiveHome .homeHeroWords .homeKicker,.skiImmersiveHome .homeFeatureWords .homeKicker{color:#ffcf72}
+.skiImmersiveHome .homeHeroWords h1{font-size:clamp(56px,6.7vw,104px);font-weight:500;line-height:.99;letter-spacing:-.047em;margin:0 0 28px;color:#fff}
+.skiImmersiveHome .homeHeroWords h1 em{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.045em}
+.skiImmersiveHome .homeHeroWords>p:not(.homeKicker){max-width:400px;font-size:18px;line-height:1.65;color:#eef3f6;margin:0 0 28px}
+.skiImmersiveHome .homeHeroFoot{position:absolute;bottom:30px;left:6vw;right:6vw;display:flex;justify-content:space-between;gap:20px;font-size:13px;line-height:1.5;color:#f0f4f7}
+.skiImmersiveHome .homeHeroFoot a{text-decoration:underline;text-underline-offset:6px}
+.skiImmersiveHome .homeTrustLine{display:flex;align-items:center;justify-content:space-around;gap:18px;flex-wrap:wrap;padding:24px 6vw;background:#edf2f6;font-size:14px;color:#35556e}
+.skiImmersiveHome .homeRooms{padding:95px 6vw 85px}
+.skiImmersiveHome .homeSectionHeading{max-width:850px;margin-bottom:44px}
+.skiImmersiveHome h2{font-size:clamp(36px,4.4vw,65px);line-height:1.07;letter-spacing:-.04em;font-weight:500;margin:0 0 24px;color:var(--home-ink)}
+.skiImmersiveHome h2 span{color:#5d788d}
+.skiImmersiveHome .homeSectionHeading>p:last-child{font-size:18px;line-height:1.7;color:var(--home-muted);max-width:510px;margin:0}
+.skiImmersiveHome .homeRoomGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.skiImmersiveHome .homeRoomImage{position:relative;aspect-ratio:4/5;overflow:hidden;background:#dde6ed}
+.skiImmersiveHome .homeRoomImage img{object-fit:cover;transition:transform 900ms cubic-bezier(.2,.7,.2,1)}
+.skiImmersiveHome .homeRoom:hover img,.skiImmersiveHome .homeRoom:focus-visible img{transform:scale(1.045)}
+.skiImmersiveHome .homeRoomWords{padding-top:24px}
+.skiImmersiveHome .homeRoomWords h3{font-size:30px;font-weight:500;letter-spacing:-.03em;margin:0 0 12px}
+.skiImmersiveHome .homeRoomWords p{font-size:16px;line-height:1.65;margin:0 0 20px;color:var(--home-muted);max-width:300px}
+.skiImmersiveHome .homeRoomWords span,.skiImmersiveHome .homeUnderlined{font-size:15px;font-weight:600;text-decoration:underline;text-decoration-color:#c89224;text-underline-offset:7px}
+.skiImmersiveHome .homeMoreServices{display:flex;gap:20px 32px;flex-wrap:wrap;border-top:1px solid #d9e2e9;margin-top:45px;padding-top:25px;font-size:15px;color:#244961}
+.skiImmersiveHome .homeMoreServices a{text-decoration:underline;text-underline-offset:5px}
+.skiImmersiveHome .homeTransformation{padding:85px 6vw 0;background:#edf2f6}
+.skiImmersiveHome .homeBuildHeading{max-width:760px;margin-bottom:45px}
+.skiImmersiveHome .homeBuildHeading>p:last-child{color:var(--home-muted);font-size:17px;line-height:1.6;margin:0}
+.skiImmersiveHome .homeBuildGrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start;gap:6vw}
+.skiImmersiveHome .homeBuildVisual{position:sticky;top:30px;padding-bottom:36px}
+.skiImmersiveHome .homeBuildPhoto{position:relative;aspect-ratio:5/4;overflow:hidden;background:#d7e2e9}
+.skiImmersiveHome .homeBuildLayer{position:absolute;inset:0;opacity:0;visibility:hidden}
+.skiImmersiveHome .homeBuildLayer.is-current{opacity:1;visibility:visible}
+.skiImmersiveHome .homeBuildLayer img{object-fit:cover}
+.skiImmersiveHome .homeRealLabel{position:absolute;bottom:18px;left:18px;z-index:2;background:#003568;color:#fff;padding:10px 14px;font-size:12px;letter-spacing:.05em}
+.skiImmersiveHome .homeBuildButtons{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.skiImmersiveHome .homeBuildButtons button{width:auto;background:transparent;color:#244961;font-size:14px;font-weight:500;border:1px solid #9bafbe;padding:12px 14px;border-radius:4px;cursor:pointer}
+.skiImmersiveHome .homeBuildButtons button[aria-pressed=true]{background:#003568;color:#fff;border-color:#003568}
+.skiImmersiveHome .homeStageStatus{font-size:12px;color:#526c82;margin:12px 0 0}
+.skiImmersiveHome .homeBuildStep{min-height:65vh;display:flex;flex-direction:column;justify-content:center;padding:50px 0 95px;opacity:.45;transition:opacity 500ms ease}
+.skiImmersiveHome .homeBuildStep.is-current{opacity:1}
+.skiImmersiveHome .homeBuildStep h3{font-size:clamp(32px,3.6vw,50px);font-weight:500;letter-spacing:-.035em;line-height:1.1;margin:0 0 22px}
+.skiImmersiveHome .homeBuildStep>p:not(.homeKicker){font-size:18px;line-height:1.75;color:#405d74;margin:0 0 28px}
+.skiImmersiveHome .homeCoordination{padding:100px 6vw;text-align:center;background:#fff}
+.skiImmersiveHome .homeCoordination>p:not(.homeKicker){max-width:640px;margin:0 auto 35px;font-size:18px;line-height:1.75;color:var(--home-muted)}
+.skiImmersiveHome .homeScope{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 26px;margin:0 auto 40px;color:#244961;font-size:15px;max-width:800px}
+.skiImmersiveHome .homeProjectFeature{position:relative;isolation:isolate;min-height:650px;overflow:hidden;display:flex;align-items:flex-end;color:#fff;background:#153650}
+.skiImmersiveHome .homeFeaturePhoto{position:absolute;inset:0;z-index:-3}
+.skiImmersiveHome .homeFeaturePhoto img{object-fit:cover;object-position:center}
+.skiImmersiveHome .homeFeatureShade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,20,40,.8),rgba(0,20,40,.08)),linear-gradient(0deg,rgba(0,20,40,.68),transparent 85%)}
+.skiImmersiveHome .homeFeatureWords{padding:80px 6vw;max-width:850px}
+.skiImmersiveHome .homeFeatureWords h2{color:#fff}
+.skiImmersiveHome .homeFeatureWords>p:not(.homeKicker){max-width:420px;font-size:18px;line-height:1.7;color:#eff4f7;margin:0 0 26px}
+.skiImmersiveHome .homeExistingTools .section>h2{font-size:30px;letter-spacing:-.02em}
+.skiImmersiveHome[data-home-motion=on] .homeHeroWords{animation:homeWordsEnter 1s ease both}
+.skiImmersiveHome[data-home-motion=on] .homeHeroImage img{animation:homePhotoEnter 1800ms ease-out both}
+.skiImmersiveHome[data-home-motion=on] .homeBuildLayer.is-current{animation:homeImageReveal 800ms cubic-bezier(.2,.7,.2,1) both}
+.skiImmersiveHome[data-home-motion=on] .homeReveal{opacity:0;transform:translateY(25px);transition:transform 850ms ease,opacity 850ms ease}
+.skiImmersiveHome[data-home-motion=on] .homeReveal.is-visible{opacity:1;transform:none}
+.skiImmersiveHome[data-home-motion=off] .homeHeroImage{transform:none}
+.skiImmersiveHome[data-home-motion=off] .homeBuildStep,.skiImmersiveHome[data-home-motion=off] .homeRoomImage img{transition:none}
+@keyframes homeWordsEnter{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes homePhotoEnter{from{transform:scale(1.045)}to{transform:scale(1)}}
+@keyframes homeImageReveal{from{clip-path:inset(0 0 0 100%);transform:scale(1.025)}to{clip-path:inset(0);transform:scale(1)}}
+@media(max-width:1000px){.skiImmersiveHome .homeBuildGrid{gap:32px}.skiImmersiveHome .homeRoomGrid{gap:20px}.skiImmersiveHome .homeHeroWords h1{font-size:clamp(58px,8vw,80px)}}
+@media(max-width:760px){.skiImmersiveHome .homeImmersiveHero{min-height:700px}.skiImmersiveHome .homeHeroWords{padding:65px 6vw 130px}.skiImmersiveHome .homeHeroWords h1{font-size:clamp(48px,10vw,72px)}.skiImmersiveHome .homeHeroWords>p:not(.homeKicker){font-size:17px;max-width:320px}.skiImmersiveHome .homeKicker{font-size:12px}.skiImmersiveHome .homeHeroFoot{flex-direction:column;gap:10px}.skiImmersiveHome .homeHeroImage img{object-position:63% center}.skiImmersiveHome .homeHeroOverlay{background:linear-gradient(90deg,rgba(0,19,36,.83),rgba(0,19,36,.28)),linear-gradient(0deg,rgba(0,19,36,.65),transparent 60%)}.skiImmersiveHome .homeTrustLine{justify-content:flex-start;gap:12px 24px;padding:24px 6vw}.skiImmersiveHome .homeRooms,.skiImmersiveHome .homeCoordination{padding:60px 6vw}.skiImmersiveHome .homeRoomGrid{grid-template-columns:1fr;gap:42px}.skiImmersiveHome .homeRoomImage{aspect-ratio:5/4}.skiImmersiveHome .homeRoomWords{padding-top:20px}.skiImmersiveHome .homeRoomWords p{max-width:none}.skiImmersiveHome .homeTransformation{padding:60px 6vw 0}.skiImmersiveHome .homeBuildGrid{grid-template-columns:1fr;gap:0}.skiImmersiveHome .homeBuildVisual{top:0;z-index:3;background:#edf2f6;padding-top:12px;padding-bottom:14px}.skiImmersiveHome .homeBuildPhoto{height:35svh;min-height:190px;max-height:360px;aspect-ratio:auto}.skiImmersiveHome .homeBuildButtons{margin-top:12px;gap:6px}.skiImmersiveHome .homeBuildButtons button{padding:11px 9px;font-size:12px;min-height:44px}.skiImmersiveHome .homeStageStatus{display:none}.skiImmersiveHome .homeBuildStep{min-height:52svh;padding:35px 0 55px}.skiImmersiveHome .homeBuildStep h3{font-size:33px}.skiImmersiveHome .homeBuildStep>p:not(.homeKicker){font-size:17px}.skiImmersiveHome .homeProjectFeature{min-height:590px}.skiImmersiveHome .homeFeatureWords{padding:55px 6vw}.skiImmersiveHome .homeFeatureWords>p:not(.homeKicker){font-size:17px}.skiImmersiveHome .homeSectionHeading>p:last-child,.skiImmersiveHome .homeCoordination>p:not(.homeKicker){font-size:17px}.skiImmersiveHome .homeScope{gap:14px 22px}}
+@media(prefers-reduced-motion:reduce){.skiImmersiveHome *, .skiImmersiveHome *::before, .skiImmersiveHome *::after{animation:none!important;transition:none!important}.skiImmersiveHome .homeReveal{opacity:1!important;transform:none!important}.skiImmersiveHome .homeHeroImage{transform:none}html:has(.skiImmersiveHome){scroll-behavior:auto}}

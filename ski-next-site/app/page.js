@@ -1,3 +1,7 @@
+import { headers, cookies } from 'next/headers';
+import ImmersiveHome from './components/ImmersiveHome';
+import { HOME_COOKIE, validHomeVariant } from './lib/homepage-experiment';
+import './immersive-home.css';
 import Link from 'next/link';
 import { UploadCloud, Check } from 'lucide-react';
 import HeroMedia from './components/HeroMedia';
@@ -9,7 +13,11 @@ export const metadata = {
   alternates: { canonical: '/' },
 };
 
+export const dynamic = 'force-dynamic';
+
 export default function Home() {
+  const variant = validHomeVariant(headers().get('x-ski-home-variant')) || validHomeVariant(cookies().get(HOME_COOKIE)?.value);
+  if (variant === 'immersive') return <ImmersiveHome><AreasPreview /><FAQPreview /><QuoteSection /></ImmersiveHome>;
   return <main>
     <section className="hero" id="home">
       <div className="heroText">

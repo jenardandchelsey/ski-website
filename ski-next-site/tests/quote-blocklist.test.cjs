@@ -166,12 +166,15 @@ test('failed delivery releases its reservation so a customer can retry', async (
 
 test('only counts submissions with a server-issued quote reference as leads and conversions', async () => {
   const events = [];
-  const context = vm.createContext({ URL, window: {
+  const context = vm.createContext({ URL, document: { cookie: '' }, window: {
     location: { href: 'https://swedishkitcheninstallers.com/quote' },
     gtag: (...args) => events.push(args),
   } });
   const analytics = new vm.SourceTextModule(fs.readFileSync(path.join(root, 'app/lib/analytics.js'), 'utf8'), { context });
-  await analytics.link(() => { throw Error('Unexpected analytics import'); });
+  await analytics.link(specifier => {
+    assert.equal(specifier, './homepage-experiment');
+    return new vm.SourceTextModule(fs.readFileSync(path.join(root, 'app/lib/homepage-experiment.js'), 'utf8'), { context });
+  });
   await analytics.evaluate();
   const { POST } = await loadHandler();
   const blockedData = submission({ email: 'connor@automaxrevenue.com' });
