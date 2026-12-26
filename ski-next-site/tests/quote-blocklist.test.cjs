@@ -8,6 +8,8 @@ const root = path.resolve(__dirname, '..');
 
 async function loadHandler({ mailFailure = false } = {}) {
   const calls = { mail: 0, pdf: 0, zip: 0, key: 0 };
+  const messages = [];
+  const pdfSubmissions = [];
   const seen = new Set();
   const context = vm.createContext({
     Response, Buffer, URL, console,
@@ -29,12 +31,13 @@ async function loadHandler({ mailFailure = false } = {}) {
       });
     }, { context }),
     '../../lib/project-address': moduleFromFile('app/lib/project-address.js'),
+    '../../lib/quote-options': moduleFromFile('app/lib/quote-options.js'),
     '../../lib/smtp': new vm.SyntheticModule(['sendSmtpMail'], function () {
-      this.setExport('sendSmtpMail', async () => { calls.mail++; if (mailFailure) throw Error('SMTP unavailable'); });
+      this.setExport('sendSmtpMail', async message => { calls.mail++; messages.push(message); if (mailFailure) throw Error('SMTP unavailable'); });
     }, { context }),
     '../../lib/quote-package': new vm.SyntheticModule(['buildQuoteKey', 'buildQuotePdf', 'buildZip'], function () {
       this.setExport('buildQuoteKey', () => { calls.key++; return 'Test-Quote'; });
-      this.setExport('buildQuotePdf', () => { calls.pdf++; return Buffer.from('test PDF'); });
+      this.setExport('buildQuotePdf', fields => { calls.pdf++; pdfSubmissions.push(fields); return Buffer.from('test PDF'); });
       this.setExport('buildZip', () => { calls.zip++; return Buffer.from('test ZIP'); });
     }, { context }),
   };
@@ -44,7 +47,7 @@ async function loadHandler({ mailFailure = false } = {}) {
     return modules[specifier];
   });
   await route.evaluate();
-  return { POST: route.namespace.POST, calls };
+  return { POST: route.namespace.POST, calls, messages, pdfSubmissions };
 }
 
 function submission(overrides = {}) {
@@ -189,3 +192,23 @@ test('only counts submissions with a server-issued quote reference as leads and 
   assert.equal(events[0][1], 'generate_lead');
   assert.equal(events[1][1], 'conversion');
 });
+
+for (const scenario of [
+  { projectType: 'Kitchen', inventoryService: 'Yes', complimentaryClosetScanDesign: 'Yes', expected: 'Yes', fee: false },
+  { projectType: 'Kitchen', inventoryService: 'No', complimentaryClosetScanDesign: 'Yes', expected: 'Not applicable', fee: true },
+  { projectType: 'Closet / wardrobe', inventoryService: 'Yes', complimentaryClosetScanDesign: 'Yes', expected: 'Not applicable', fee: false },
+  { projectType: 'Other IKEA system', inventoryService: 'No', expected: 'Not applicable', fee: true },
+]) {
+  test(`delivers correct visit choices and customer reminder for ${scenario.projectType}, inventory ${scenario.inventoryService}`, async () => {
+    const { POST, messages, pdfSubmissions } = await loadHandler();
+    const response = await POST({ formData: async () => submission({ quoteOptionsVersion: '2', ...scenario }) });
+    assert.equal(response.status, 200);
+    assert.equal(messages.length, 2);
+    assert.equal(pdfSubmissions[0].complimentaryClosetScanDesign, scenario.expected);
+    assert.equal(pdfSubmissions[0].projectType, scenario.projectType);
+    assert.equal(messages[0].text.includes('$200'), scenario.fee);
+    assert.equal(messages[1].text.includes('$200'), scenario.fee);
+    assert.equal(messages[1].html.includes('$200'), scenario.fee);
+    assert.equal(messages[1].text.includes('You requested a complimentary closet scan and design'), scenario.expected === 'Yes');
+  });
+}

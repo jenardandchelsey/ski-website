@@ -19,7 +19,7 @@ export function buildQuoteKey(submission, date = new Date()) {
   const names = String(submission.name || '').trim().split(/\s+/).filter(Boolean);
   const firstInitial = safeFilePart(names[0]?.slice(0, 1) || 'X').toUpperCase();
   const lastName = safeFilePart(names.at(-1) || 'Unknown');
-  const service = submission.isCloset === 'Yes' ? 'Closet' : 'Kitchen';
+  const service = submission.projectType === 'Other IKEA system' ? 'Home-System' : submission.isCloset === 'Yes' ? 'Closet' : 'Kitchen';
   return `${lastName}-${firstInitial}-${service}-${centralDateParts(date)}`;
 }
 
@@ -53,10 +53,12 @@ export function buildQuotePdf(submission, fileNames = [], date = new Date()) {
     ...wrapText('Email', submission.email),
     ...wrapText('Phone', submission.phone),
     ...wrapText('Project address', submission.address),
-    ...wrapText('Project type', submission.isCloset === 'Yes' ? 'Closet' : 'Kitchen'),
+    ...wrapText('Project type', submission.projectType || (submission.isCloset === 'Yes' ? 'Closet' : 'Kitchen')),
     ...wrapText('Closet type', submission.closetType),
     ...wrapText('Closet design assistance', submission.designAssistance),
     ...wrapText('Inventory service', submission.inventoryService),
+    ...(submission.complimentaryClosetScanDesign ? wrapText('Complimentary closet scan and design', submission.complimentaryClosetScanDesign) : []),
+    ...(submission.inventoryFeeNotice ? wrapText('Inventory policy', submission.inventoryFeeNotice) : []),
     ...wrapText('Expedited service', submission.expeditedService),
     ...wrapText('Demo and/or kitchen prep services', submission.demoKitchenPrepService),
     '',

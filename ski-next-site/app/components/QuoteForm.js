@@ -6,6 +6,7 @@ import { buildQuoteKey, buildQuotePdf, buildZip } from '../lib/quote-package';
 import { readProjectAddress } from '../lib/project-address';
 import './project-address.css';
 import { trackQuoteSuccess } from '../lib/analytics';
+import { PROJECT_TYPES, INVENTORY_FEE_NOTICE, readQuoteOptions, quoteOptionsError } from '../lib/quote-options';
 
 const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
 const MAX_FILES = 10;
@@ -15,9 +16,17 @@ export default function QuoteForm({ isCloset, setIsCloset }){
   const [files, setFiles] = useState([]);
   const [status, setStatus] = useState({ type: '', message: '' });
   const [submitting, setSubmitting] = useState(false);
+  const [projectType, setProjectType] = useState(isCloset ? 'Closet / wardrobe' : '');
+  const [inventoryService, setInventoryService] = useState('');
+  const [closetScan, setClosetScan] = useState(false);
+  const closetScanEligible = projectType === 'Kitchen' && inventoryService === 'Yes';
   const previews = useMemo(() => files.map((file) => ({ file, url: file.type.startsWith('image/') ? URL.createObjectURL(file) : '' })), [files]);
 
   useEffect(() => () => previews.forEach((preview) => preview.url && URL.revokeObjectURL(preview.url)), [previews]);
+  useEffect(() => {
+    setProjectType(current => isCloset ? 'Closet / wardrobe' : current === 'Closet / wardrobe' ? '' : current);
+  }, [isCloset]);
+  useEffect(() => { if (!closetScanEligible) setClosetScan(false); }, [closetScanEligible]);
 
   function chooseFiles(fileList) {
     const selected = Array.from(fileList || []);
@@ -45,12 +54,15 @@ export default function QuoteForm({ isCloset, setIsCloset }){
   async function saveQuoteCopy(event) {
     const form = event.currentTarget.form;
     const formData = new FormData(form);
+    const optionError = quoteOptionsError(formData);
+    if (optionError) { setStatus({ type: 'error', message: optionError }); return; }
     const submission = {
       name: formData.get('name'), email: formData.get('email'), phone: formData.get('phone'), address: readProjectAddress(formData),
       isCloset: formData.get('isCloset') === 'Yes' ? 'Yes' : 'No', closetType: formData.get('closetType') || 'Not selected',
       designAssistance: formData.get('designAssistance') === 'Yes' ? 'Yes' : 'No', inventoryService: formData.get('inventoryService') === 'Yes' ? 'Yes' : 'No',
       expeditedService: formData.get('expeditedService') === 'Yes' ? 'Yes' : 'No',
       demoKitchenPrepService: formData.get('demoKitchenPrepService') === 'Yes' ? 'Yes' : 'No', details: formData.get('details'),
+      ...readQuoteOptions(formData),
     };
     if (!submission.name) {
       setStatus({ type: 'error', message: 'Enter the customer name before saving a copy.' });
@@ -79,6 +91,10 @@ export default function QuoteForm({ isCloset, setIsCloset }){
     setStatus({ type: '', message: '' });
 
     const formData = new FormData(form);
+    const optionError = quoteOptionsError(formData);
+    if (optionError) {
+      setStatus({ type: 'error', message: optionError }); setSubmitting(false); return;
+    }
     if (!readProjectAddress(formData)) {
       setStatus({ type: 'error', message: 'Enter the street address, city, two-letter state, and valid ZIP code.' });
       setSubmitting(false);
@@ -95,6 +111,7 @@ export default function QuoteForm({ isCloset, setIsCloset }){
       trackQuoteSuccess(formData, result);
       form.reset();
       setIsCloset(false);
+      setProjectType(''); setInventoryService(''); setClosetScan(false);
       setFiles([]);
       setStatus({ type: 'success', message: 'Thank you. Your quote request and attachments were sent to SKI.' });
     } catch (error) {
@@ -105,6 +122,8 @@ export default function QuoteForm({ isCloset, setIsCloset }){
   }
 
   return <form className="quoteForm" onSubmit={submitQuote}>
+    <input type="hidden" name="quoteOptionsVersion" value="2" />
+    <input type="hidden" name="isCloset" value={isCloset ? 'Yes' : 'No'} />
     <h3>Request a free quote</h3>
     <label className="uploadBox" onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); chooseFiles(event.dataTransfer.files); }}>
       <UploadCloud size={26} aria-hidden="true"/>
@@ -132,9 +151,13 @@ export default function QuoteForm({ isCloset, setIsCloset }){
     <div className="quoteProjectFields">
     <fieldset className="projectQuestions">
       <legend>A few quick questions</legend>
-      <label><input type="checkbox" name="isCloset" value="Yes" checked={isCloset} onChange={(event) => setIsCloset(event.target.checked)}/><span>Is this for a closet?</span></label>
+      <label className="quoteProjectType"><span>What type of project are you planning?</span><select name="projectType" aria-label="What type of project are you planning?" value={projectType} required onChange={(event) => { setProjectType(event.target.value); setIsCloset(event.target.value === 'Closet / wardrobe'); }}><option value="" disabled>Select your project type</option>{PROJECT_TYPES.map(type => <option key={type} value={type}>{type}</option>)}</select></label>
       {isCloset && <div className="closetChoice"><span>Select the closet type:</span>{['Reach-in Closet', 'Small Walk-in Closet', 'Large Walk-in Closet', 'Master Bedroom Boutique-style'].map((type) => <label key={type}><input type="radio" name="closetType" value={type} required={isCloset}/><span>{type}</span></label>)}<label className="designAssistance"><input type="checkbox" name="designAssistance" value="Yes"/><span>Do you need closet design assistance?</span></label></div>}
-      <label><input type="checkbox" name="inventoryService" value="Yes"/><span>Do you want us to perform inventory for you?</span></label>
+      <fieldset className="inventoryQuestion"><legend>Would you like SKI to perform inventory for you?</legend><label><input type="radio" name="inventoryService" value="Yes" checked={inventoryService === 'Yes'} required onChange={() => setInventoryService('Yes')} /><span>Yes, please perform inventory.</span></label><label><input type="radio" name="inventoryService" value="No" checked={inventoryService === 'No'} required onChange={() => setInventoryService('No')} /><span>No, I will handle inventory.</span></label></fieldset>
+      <div aria-live="polite">
+        {closetScanEligible && <div className="complimentaryClosetOffer"><label><input type="checkbox" name="complimentaryClosetScanDesign" value="Yes" checked={closetScan} onChange={event => setClosetScan(event.target.checked)} /><span>Would you like a complimentary closet scan and design performed during our visit?</span></label><p>Included at no charge during your kitchen inventory visit.</p></div>}
+        {inventoryService === 'No' && <div className="inventoryFeeNotice"><strong>Before you choose to handle inventory</strong><p>{INVENTORY_FEE_NOTICE}</p></div>}
+      </div>
       <label><input type="checkbox" name="expeditedService" value="Yes"/><span>Do you need expedited services?</span></label>
       <label><input type="checkbox" name="demoKitchenPrepService" value="Yes"/><span>Do you need demo and/or kitchen prep services?</span></label>
     </fieldset>
