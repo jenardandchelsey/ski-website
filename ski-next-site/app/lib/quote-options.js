@@ -1,5 +1,4 @@
 export const PROJECT_TYPES = ['Kitchen', 'Closet / wardrobe', 'Other IKEA system'];
-export const INVENTORY_FEE_NOTICE = 'If you choose not to use SKI inventory services and missing pieces delay your installation, a $200 trip and rescheduling fee will apply.';
 
 export function readQuoteOptions(formData) {
   const selected = formData.get('projectType');
@@ -11,7 +10,6 @@ export function readQuoteOptions(formData) {
     isCloset: projectType === 'Closet / wardrobe' ? 'Yes' : 'No',
     inventoryService,
     complimentaryClosetScanDesign: eligible ? (formData.get('complimentaryClosetScanDesign') === 'Yes' ? 'Yes' : 'No') : 'Not applicable',
-    inventoryFeeNotice: inventoryService === 'No' ? INVENTORY_FEE_NOTICE : '',
   };
 }
 

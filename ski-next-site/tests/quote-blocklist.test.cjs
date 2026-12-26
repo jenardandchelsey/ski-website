@@ -195,9 +195,9 @@ test('only counts submissions with a server-issued quote reference as leads and 
 
 for (const scenario of [
   { projectType: 'Kitchen', inventoryService: 'Yes', complimentaryClosetScanDesign: 'Yes', expected: 'Yes', fee: false },
-  { projectType: 'Kitchen', inventoryService: 'No', complimentaryClosetScanDesign: 'Yes', expected: 'Not applicable', fee: true },
+  { projectType: 'Kitchen', inventoryService: 'No', complimentaryClosetScanDesign: 'Yes', expected: 'Not applicable', fee: false },
   { projectType: 'Closet / wardrobe', inventoryService: 'Yes', complimentaryClosetScanDesign: 'Yes', expected: 'Not applicable', fee: false },
-  { projectType: 'Other IKEA system', inventoryService: 'No', expected: 'Not applicable', fee: true },
+  { projectType: 'Other IKEA system', inventoryService: 'No', expected: 'Not applicable', fee: false },
 ]) {
   test(`delivers correct visit choices and customer reminder for ${scenario.projectType}, inventory ${scenario.inventoryService}`, async () => {
     const { POST, messages, pdfSubmissions } = await loadHandler();

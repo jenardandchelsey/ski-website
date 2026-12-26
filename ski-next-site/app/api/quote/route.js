@@ -89,7 +89,6 @@ export async function POST(request) {
       ['Project Address', submission.address], ['Closet Project', submission.isCloset], ['Closet Type', submission.closetType],
       ['Closet Design Assistance', submission.designAssistance], ['Inventory Service', submission.inventoryService],
       ['Project Type', submission.projectType], ['Complimentary Closet Scan and Design', submission.complimentaryClosetScanDesign],
-      ...(submission.inventoryFeeNotice ? [['Inventory Policy', submission.inventoryFeeNotice]] : []),
       ['Expedited Service', submission.expeditedService],
       ['Demo and/or Kitchen Prep Services', submission.demoKitchenPrepService],
       ['Project Details', submission.details || 'Not provided'], ['Attachments', files.length ? files.map((file) => file.name).join(', ') : 'None'],
@@ -143,7 +142,7 @@ export async function POST(request) {
     const confirmationSubject = 'We received your SKI quote request';
     const visitFollowup = submission.complimentaryClosetScanDesign === 'Yes'
       ? 'You requested a complimentary closet scan and design during your kitchen inventory visit.'
-      : submission.inventoryFeeNotice;
+      : '';
     const followupHtml = visitFollowup ? `<p style="margin:0 0 16px;padding:14px;background:#f7f9fc">${escapeHtml(visitFollowup)}</p>` : '';
     const confirmationText = `Hello ${submission.name},
 

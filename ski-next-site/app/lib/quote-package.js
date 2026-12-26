@@ -58,7 +58,6 @@ export function buildQuotePdf(submission, fileNames = [], date = new Date()) {
     ...wrapText('Closet design assistance', submission.designAssistance),
     ...wrapText('Inventory service', submission.inventoryService),
     ...(submission.complimentaryClosetScanDesign ? wrapText('Complimentary closet scan and design', submission.complimentaryClosetScanDesign) : []),
-    ...(submission.inventoryFeeNotice ? wrapText('Inventory policy', submission.inventoryFeeNotice) : []),
     ...wrapText('Expedited service', submission.expeditedService),
     ...wrapText('Demo and/or kitchen prep services', submission.demoKitchenPrepService),
     '',

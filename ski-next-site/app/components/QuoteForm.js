@@ -6,7 +6,7 @@ import { buildQuoteKey, buildQuotePdf, buildZip } from '../lib/quote-package';
 import { readProjectAddress } from '../lib/project-address';
 import './project-address.css';
 import { trackQuoteSuccess } from '../lib/analytics';
-import { PROJECT_TYPES, INVENTORY_FEE_NOTICE, readQuoteOptions, quoteOptionsError } from '../lib/quote-options';
+import { PROJECT_TYPES, readQuoteOptions, quoteOptionsError } from '../lib/quote-options';
 
 const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
 const MAX_FILES = 10;
@@ -156,7 +156,6 @@ export default function QuoteForm({ isCloset, setIsCloset }){
       <fieldset className="inventoryQuestion"><legend>Would you like SKI to perform inventory for you?</legend><label><input type="radio" name="inventoryService" value="Yes" checked={inventoryService === 'Yes'} required onChange={() => setInventoryService('Yes')} /><span>Yes, please perform inventory.</span></label><label><input type="radio" name="inventoryService" value="No" checked={inventoryService === 'No'} required onChange={() => setInventoryService('No')} /><span>No, I will handle inventory.</span></label></fieldset>
       <div aria-live="polite">
         {closetScanEligible && <div className="complimentaryClosetOffer"><label><input type="checkbox" name="complimentaryClosetScanDesign" value="Yes" checked={closetScan} onChange={event => setClosetScan(event.target.checked)} /><span>Would you like a complimentary closet scan and design performed during our visit?</span></label><p>Included at no charge during your kitchen inventory visit.</p></div>}
-        {inventoryService === 'No' && <div className="inventoryFeeNotice"><strong>Before you choose to handle inventory</strong><p>{INVENTORY_FEE_NOTICE}</p></div>}
       </div>
       <label><input type="checkbox" name="expeditedService" value="Yes"/><span>Do you need expedited services?</span></label>
       <label><input type="checkbox" name="demoKitchenPrepService" value="Yes"/><span>Do you need demo and/or kitchen prep services?</span></label>

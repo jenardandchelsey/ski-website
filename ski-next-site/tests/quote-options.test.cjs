@@ -10,7 +10,7 @@ test('complimentary scan requires kitchen and inventory; stale or forged opt-ins
   for (const projectType of ['Kitchen','Closet / wardrobe','Other IKEA system']) for (const inventoryService of ['Yes','No']) {
     const result = readQuoteOptions(options({ projectType, inventoryService, complimentaryClosetScanDesign:'Yes' }));
     assert.equal(result.complimentaryClosetScanDesign, projectType === 'Kitchen' && inventoryService === 'Yes' ? 'Yes' : 'Not applicable');
-    assert.equal(result.inventoryFeeNotice.includes('$200'), inventoryService === 'No');
+    assert.equal(result.inventoryFeeNotice, undefined);
   }
   assert.equal(readQuoteOptions(options({projectType:'Kitchen',inventoryService:'Yes'})).complimentaryClosetScanDesign,'No');
 });
@@ -24,7 +24,7 @@ test('new forms require explicit choices while previously opened forms still wor
   assert.equal(readQuoteOptions(options({isCloset:'Yes'})).projectType,'Closet / wardrobe');
 });
 
-test('saved PDF includes complimentary choice and fee policy on applicable requests', async () => {
+test('inquiry PDF records the complimentary choice without a fee warning', async () => {
   const { readQuoteOptions } = await load('quote-options.js');
   const { buildQuotePdf } = await load('quote-package.js');
   const fields = {name:'Sample Customer',email:'sample@example.com',phone:'9135550100',address:'123 Example St, Kansas City, KS 66101'};
@@ -33,7 +33,6 @@ test('saved PDF includes complimentary choice and fee policy on applicable reque
   assert.match(optedIn, /Complimentary closet scan and design: Yes/);
   assert.ok(!optedIn.includes('$200'));
   const declined = decoder.decode(buildQuotePdf({...fields,...readQuoteOptions(options({projectType:'Kitchen',inventoryService:'No'}))}));
-  assert.match(declined, /\$200 trip and rescheduling fee/);
-  assert.match(declined, /missing pieces/);
-  assert.match(declined, /delay your installation/);
+  assert.ok(!declined.includes('$200'));
+  assert.ok(!declined.includes('rescheduling fee'));
 });
