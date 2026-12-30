@@ -62,6 +62,12 @@ function submission(overrides = {}) {
 }
 
 const blockedContacts = [
+  { email: 'lane.forman@websitedesignernearmenow.com' },
+  { email: ' OTHER@MAIL.WEBSITEDESIGNERNEARMENOW.COM ' },
+  { details: 'See https://www.websitedesignernearmenow.com/pricing' },
+  { details: 'websitedesignernearmenow.com' },
+  { details: 'Visit (OFFERS.WEBSITEDESIGNERNEARMENOW.COM), thanks.' },
+  { details: 'Some websites still make customers pinch and squint on their phones. Know a business owner with one of those? They can pick a new design before they pay a cent. No setup fee. Just 12 payments, then the site is theirs.' },
   { details: 'We can help you get more customers with SEO and lead generation. Book a free demo.' },
   { details: 'I offer website redesign and digital marketing services. Are you interested in a call?' },
   { details: 'Our agency can generate qualified leads for your kitchen installation company.' },
@@ -107,6 +113,12 @@ for (const contact of blockedContacts) {
 
 for (const contact of [
   {},
+  { email: 'customer@notwebsitedesignernearmenow.com' },
+  { email: 'customer@websitedesignernearmenow.com.example.org' },
+  { details: 'Please see https://example.org/websitedesignernearmenow.com/plans' },
+  { details: 'Please see https://example.org/?reference=websitedesignernearmenow.com' },
+  { details: 'Our website shows our kitchen photos. Can we make 12 payments for the installation?' },
+  { details: 'We want to choose a new kitchen design before we pay. Our website has photos.' },
   { details: 'I work in digital marketing. Please quote installation of my IKEA kitchen.' },
   { details: 'I work in SEO. We can provide plans and photos for our kitchen installation.' },
   { details: 'We can provide plans for our digital marketing agency kitchenette.' },

@@ -11,6 +11,12 @@ export function isMarketingQuote(details) {
   // to the service description, so recognize explicit trial/pricing language too.
   const salesPitch = text.split(/[.!?;]/).some((sentence) => selling.test(sentence) && service.test(sentence));
   const productPitch = /\b(?:plans start at|try it free for \d+ days)\b/.test(text) && service.test(text);
+  // Referral-style website pitches can avoid first-person selling language.
+  // Require the website, offer, and payment language together, rather than
+  // rejecting a customer's ordinary mention of a website or payment plan.
+  const websitePaymentPitch = /\b(?:websites?|the site)\b/.test(text) &&
+    /\b(?:pick|choose|get) a new (?:design|website|site) before (?:they|you) pay\b/.test(text) &&
+    /\b(?:no setup fee|\d+ (?:monthly )?payments)\b/.test(text);
   const investmentPitch = /\b(?:my partners and i|we|our (?:firm|fund|team))\b.{0,100}\b(?:interested in|looking to|want to)\b.{0,70}\b(?:backing|acquiring|buying|investing in)\b.{0,80}\b(?:your (?:business|company)|kitchen remodelers|contractors|remodeling (?:businesses|companies))\b/.test(text);
-  return salesPitch || productPitch || investmentPitch;
+  return salesPitch || productPitch || websitePaymentPitch || investmentPitch;
 }

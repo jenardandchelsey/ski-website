@@ -1,11 +1,19 @@
 // Confirmed unsolicited sales submissions. Enforce before processing quote files or email.
 const BLOCKED_EMAILS = new Set(['connor@automaxrevenue.com', 'kenneth.cruz@team.cobbleridge.co', 'admin21008300@zenvobirdteam.com']);
-const BLOCKED_DOMAINS = new Set(['automaxrevenue.com', 'cobbleridge.co', 'zenvobirdteam.com', 'zenvobird.com']);
+const BLOCKED_DOMAINS = new Set(['automaxrevenue.com', 'cobbleridge.co', 'zenvobirdteam.com', 'zenvobird.com', 'websitedesignernearmenow.com']);
 const BLOCKED_PHONES = new Set(['4786062782', '6074639525', '9177687952']);
 
 // Match complete campaign link hostnames, including subdomains, even if contact details change.
 export function hasBlockedQuoteLink(details) {
-  const links = String(details || '').match(/\b(?:https?:\/\/|www\.)[^\s<>"']+/gi) || [];
+  const text = String(details || '');
+  const urlPattern = /\b(?:https?:\/\/|www\.)[^\s<>"']+/gi;
+  const links = text.match(urlPattern) || [];
+  // Plain hostnames are also used in pitches. Remove complete URLs first so a
+  // campaign name inside an unrelated URL's path or query is not a match.
+  const plainText = text.replace(urlPattern, ' ');
+  for (const match of plainText.matchAll(/(?:^|[\s(<])((?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,63})(?=$|[\s/:),.!?;>])/gi)) {
+    links.push(`https://${match[1]}`);
+  }
   return links.some((link) => {
     try {
       const host = new URL(/^www\./i.test(link) ? `https://${link}` : link).hostname.toLowerCase().replace(/\.$/, '');
